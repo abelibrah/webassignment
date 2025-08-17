@@ -1,0 +1,215 @@
+/* ===============================
+   CSS Basics & Box Model — styles.css
+   - External stylesheet linked from index.html
+   - No external libraries (pure CSS)
+   =============================== */
+
+/* 1) CSS Reset & sensible defaults */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* Makes width/height include padding & border */
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* 2) Design tokens (colors, spacing, radii) */
+:root {
+  --bg: #0f172a;          /* slate-900 */
+  --surface: #111827;     /* gray-900 */
+  --panel: #1f2937;       /* gray-800 */
+  --muted: #9ca3af;       /* gray-400 */
+  --text: #e5e7eb;        /* gray-200 */
+  --primary: #60a5fa;     /* blue-400 */
+  --accent: #34d399;      /* emerald-400 */
+
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(0,0,0,0.25);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+}
+
+/* 3) Base styles */
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg), #0b1225 40%, #0b1225 100%);
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+/* 4) Layout: Header & Footer */
+.site-header {
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) 0;
+}
+
+.site-header h1 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  padding: var(--space-2) var(--space-3);
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.site-nav a:hover {
+  border-color: rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+}
+
+.site-footer {
+  margin-top: var(--space-7);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: var(--space-6) 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* 5) Sections & hero */
+.section { margin: var(--space-7) 0; }
+
+.hero {
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  background: linear-gradient(135deg, rgba(96,165,250,0.12), rgba(52,211,153,0.10));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.hero h2 { margin-top: 0; }
+
+.btn {
+  display: inline-block;
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+}
+.btn:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+/* 6) Cards grid to practice spacing */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.card {
+  background: var(--panel);
+  color: var(--text);
+  border: 2px dashed rgba(255,255,255,0.10);  /* visualize border */
+  border-radius: var(--radius);
+  padding: var(--space-5);                     /* inside spacing (padding) */
+  /* Try changing padding above to see its effect */
+  box-shadow: var(--shadow);
+  /* Give each card some separation using margin (outside spacing) */
+  margin: 0; /* Grid provides the outer spacing via gap. Set to space-4 to see the difference. */
+}
+
+.card h3 { margin-top: 0; }
+.card .btn { margin-top: var(--space-3); }
+
+/* 7) Box model demo */
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.box {
+  width: 220px;                 /* Content width */
+  min-height: 90px;
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
+  border-radius: var(--radius);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.box .label {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  color: var(--muted);
+}
+
+.box.pad {
+  padding: 24px;                               /* adds inside space */
+  border: 2px dashed rgba(52,211,153,0.6);
+}
+
+.box.margin {
+  margin: 24px;                                /* adds outside space */
+  border: 2px dashed rgba(96,165,250,0.6);
+  /* Note: margin increases the distance around this element without growing its background area */
+}
+
+.box.border {
+  padding: 16px;
+  border: 8px solid rgba(96,165,250,0.8);      /* thick border grows the total visual box */
+}
+
+.box.combo {
+  margin: 16px;
+  padding: 16px;
+  border: 6px dotted rgba(52,211,153,0.8);
+}
+
+.box.border-box {
+  /* With border-box, width includes padding and border in the defined width */
+  box-sizing: border-box;
+  padding: 16px;
+  border: 8px solid rgba(255,255,255,0.35);
+}
+
+/* 8) Typography helpers */
+h2 { margin-bottom: var(--space-3); }
+p  { margin: var(--space-3) 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 6px; }

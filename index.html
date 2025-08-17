@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Basics & Box Model — Assignment</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1>CSS Basics & The Box Model</h1>
+        <nav class="site-nav">
+          <ul>
+            <li><a href="#typography">Typography</a></li>
+            <li><a href="#cards">Cards</a></li>
+            <li><a href="#box-model-demo">Box Model Demo</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h2>Objective</h2>
+        <p>
+          Style this page using an <strong>external stylesheet</strong> and demonstrate
+          your understanding of the <em>CSS Box Model</em>: <code>content</code>,
+          <code>padding</code>, <code>border</code>, and <code>margin</code>.
+        </p>
+        <a class="btn" href="#box-model-demo">Jump to Demo</a>
+      </section>
+
+      <section id="typography" class="section">
+        <h2>Basic Typography</h2>
+        <p>
+          This paragraph demonstrates base text styling. Adjust <code>font-size</code>,
+          <code>line-height</code>, and <code>color</code> in your CSS.
+        </p>
+        <p>
+          You can also style <strong>bold</strong> and <em>italic</em> text,
+          plus <a href="#">links</a> with hover states.
+        </p>
+      </section>
+
+      <section id="cards" class="section">
+        <h2>Cards (Spacing Practice)</h2>
+        <div class="cards-grid">
+          <article class="card">
+            <h3>Card One</h3>
+            <p>Use margin, padding, and border to create comfortable spacing.</p>
+            <a class="btn" href="#">Action</a>
+          </article>
+
+          <article class="card">
+            <h3>Card Two</h3>
+            <p>Try different border styles and widths—solid, dashed, dotted.</p>
+            <a class="btn" href="#">Action</a>
+          </article>
+
+          <article class="card">
+            <h3>Card Three</h3>
+            <p>Experiment with background colors to reveal box boundaries.</p>
+            <a class="btn" href="#">Action</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="box-model-demo" class="section">
+        <h2>Box Model Demonstration</h2>
+        <p>
+          Each box below has the same content width, but different combinations of
+          <code>margin</code>, <code>padding</code>, and <code>border</code>.
+          Inspect them in DevTools to see how the total size is affected.
+        </p>
+
+        <div class="demo-row">
+          <div class="box pad">
+            <small class="label">Padding example</small>
+            Content
+          </div>
+
+          <div class="box margin">
+            <small class="label">Margin example</small>
+            Content
+          </div>
+
+          <div class="box border">
+            <small class="label">Border example</small>
+            Content
+          </div>
+        </div>
+
+        <div class="demo-row">
+          <div class="box combo">
+            <small class="label">Padding + Border + Margin</small>
+            Content
+          </div>
+
+          <div class="box border-box">
+            <small class="label">box-sizing: border-box</small>
+            Content
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Made for the CSS Basics & Box Model assignment.</p>
+      </div>
+    </footer>
+  </body>
+</html>
